@@ -53,18 +53,11 @@ struct LibraryRepositoryTests {
     }
 
     @Test("Given listings are retrieved, when that retrieval and mapping is successful, then each book's availability is mapped",
-          arguments: zip(
-            [
-              .available,
-              .onLoan,
-              .onLoanToYou
-            ] as [BookDTO.AvailabilityDTO],
-            [
-              .available,
-              .onLoan,
-              .onLoanToYou
-            ] as [Availability]
-          )
+          arguments: [
+            (.available, .available),
+            (.onLoan, .onLoan),
+            (.onLoanToYou, .onLoanToYou)
+          ] as [(BookDTO.AvailabilityDTO, Availability)]
     )
     func listingsAvailabilityMapping(dtoAvailability: BookDTO.AvailabilityDTO,
                                      expectedAvailability: Availability) async throws {
@@ -224,16 +217,10 @@ struct LibraryRepositoryTests {
     }
 
     @Test("Given a loan is created, when the server responds with a failure, then the matching error is thrown",
-          arguments: zip(
-            [
-              .loanLimitReached,
-              .bookUnavailable
-            ] as [CreateLoanErrorDTO.CodeDTO],
-            [
-              .loanLimitReached,
-              .bookUnavailable
-            ] as [CreateLoanRepositoryError]
-          )
+          arguments: [
+            (.loanLimitReached, .loanLimitReached),
+            (.bookUnavailable, .bookUnavailable)
+          ] as [(CreateLoanErrorDTO.CodeDTO, CreateLoanRepositoryError)]
     )
     func failedCreateLoanWithErrorResponse(code: CreateLoanErrorDTO.CodeDTO,
                                            expectedError: CreateLoanRepositoryError) async throws {

@@ -102,16 +102,10 @@ struct LoansViewModelTests {
     }
 
     @Test("Given loans are loaded, when that load fails, then the matching failed state is set",
-          arguments: zip(
-            [
-              .membershipExpired,
-              .failed
-            ] as [LoansServiceError],
-            [
-              .membershipExpired,
-              .failed
-            ] as [LoansViewModel.State]
-          )
+          arguments: [
+            (.membershipExpired, .membershipExpired),
+            (.failed, .failed)
+          ] as [(LoansServiceError, LoansViewModel.State)]
     )
     func failedLoad(serviceError: LoansServiceError,
                     expectedState: LoansViewModel.State) async throws {

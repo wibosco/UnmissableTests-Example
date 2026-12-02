@@ -45,16 +45,10 @@ struct ListingServiceTests {
     }
 
     @Test("Given listings are retrieved, when that retrieval fails, then the matching error is thrown",
-          arguments: zip(
-            [
-              .catalogueUnavailable,
-              .failed
-            ] as [RetrieveListingsRepositoryError],
-            [
-              .catalogueUnavailable,
-              .failed
-            ] as [ListingsServiceError]
-          )
+          arguments: [
+            (.catalogueUnavailable, .catalogueUnavailable),
+            (.failed, .failed)
+          ] as [(RetrieveListingsRepositoryError, ListingsServiceError)]
     )
     func failedListingsRetrieval(repositoryError: RetrieveListingsRepositoryError,
                                  expectedError: ListingsServiceError) async throws {

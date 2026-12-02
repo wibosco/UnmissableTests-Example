@@ -156,16 +156,10 @@ struct CatalogueViewModelTests {
     }
 
     @Test("Given listings are loaded, when the listings retrieval fails, then the matching failed state is set",
-          arguments: zip(
-            [
-              .catalogueUnavailable,
-              .failed
-            ] as [ListingsServiceError],
-            [
-              .catalogueUnavailable,
-              .failed
-            ] as [CatalogueViewModel.State]
-          )
+          arguments: [
+            (.catalogueUnavailable, .catalogueUnavailable),
+            (.failed, .failed)
+          ] as [(ListingsServiceError, CatalogueViewModel.State)]
     )
     func failedListingsLoad(serviceError: ListingsServiceError,
                             expectedState: CatalogueViewModel.State) async throws {
@@ -180,16 +174,10 @@ struct CatalogueViewModelTests {
     }
 
     @Test("Given listings are loaded, when the loans retrieval fails, then the matching failed state is set",
-          arguments: zip(
-            [
-              .membershipExpired,
-              .failed
-            ] as [LoansServiceError],
-            [
-              .membershipExpired,
-              .failed
-            ] as [CatalogueViewModel.State]
-          )
+          arguments: [
+            (.membershipExpired, .membershipExpired),
+            (.failed, .failed)
+          ] as [(LoansServiceError, CatalogueViewModel.State)]
     )
     func failedLoansLoad(serviceError: LoansServiceError,
                          expectedState: CatalogueViewModel.State) async throws {
@@ -253,16 +241,10 @@ struct CatalogueViewModelTests {
     }
 
     @Test("Given a row is borrowed, when that borrow fails, then the matching alert is set",
-          arguments: zip(
-            [
-              .loanLimitReached,
-              .failed
-            ] as [BorrowBookServiceError],
-            [
-              .loanLimitReached,
-              .borrowFailed
-            ] as [CatalogueViewModel.Alert]
-          )
+          arguments: [
+            (.loanLimitReached, .loanLimitReached),
+            (.failed, .borrowFailed)
+          ] as [(BorrowBookServiceError, CatalogueViewModel.Alert)]
     )
     func failedBorrowBook(serviceError: BorrowBookServiceError,
                           expectedAlert: CatalogueViewModel.Alert) async throws {

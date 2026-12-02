@@ -7,8 +7,7 @@
 
 import Foundation
 
-/// Stands in for the library API. The catalogue and loans are seeded from JSON files into an in-memory library,
-/// which borrowing and returning then change for as long as the app runs.
+/// Stands in for the library API
 public final class MockLibraryServer: URLProtocol {
     private enum Route {
         case books

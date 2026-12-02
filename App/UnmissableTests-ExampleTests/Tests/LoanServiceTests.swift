@@ -43,16 +43,10 @@ struct LoanServiceTests {
     }
 
     @Test("Given loans are retrieved, when that retrieval fails, then the matching error is thrown",
-          arguments: zip(
-            [
-              .membershipExpired,
-              .failed
-            ] as [RetrieveLoansRepositoryError],
-            [
-              .membershipExpired,
-              .failed
-            ] as [LoansServiceError]
-          )
+          arguments: [
+            (.membershipExpired, .membershipExpired),
+            (.failed, .failed)
+          ] as [(RetrieveLoansRepositoryError, LoansServiceError)]
     )
     func failedLoansRetrieval(repositoryError: RetrieveLoansRepositoryError,
                               expectedError: LoansServiceError) async throws {
@@ -124,18 +118,11 @@ struct LoanServiceTests {
     }
 
     @Test("Given a book is borrowed, when that borrow fails, then the matching error is thrown",
-          arguments: zip(
-            [
-              .loanLimitReached,
-              .bookUnavailable,
-              .failed
-            ] as [CreateLoanRepositoryError],
-            [
-              .loanLimitReached,
-              .failed,
-              .failed
-            ] as [BorrowBookServiceError]
-          )
+          arguments: [
+            (.loanLimitReached, .loanLimitReached),
+            (.bookUnavailable, .failed),
+            (.failed, .failed)
+          ] as [(CreateLoanRepositoryError, BorrowBookServiceError)]
     )
     func failedBorrowBook(repositoryError: CreateLoanRepositoryError,
                           expectedError: BorrowBookServiceError) async throws {
@@ -305,18 +292,11 @@ struct LoanServiceTests {
     // MARK: - IsOverdue
 
     @Test("Given a loan, when checking if it's overdue, then it's only overdue once the due date has passed",
-          arguments: zip(
-            [
-              Date(timeIntervalSince1970: 99),
-              Date(timeIntervalSince1970: 100),
-              Date(timeIntervalSince1970: 101)
-            ] as [Date],
-            [
-              false,
-              false,
-              true
-            ] as [Bool]
-          )
+          arguments: [
+            (Date(timeIntervalSince1970: 99), false),
+            (Date(timeIntervalSince1970: 100), false),
+            (Date(timeIntervalSince1970: 101), true)
+          ] as [(Date, Bool)]
     )
     func isOverdue(now: Date,
                    expectedIsOverdue: Bool) async throws {
