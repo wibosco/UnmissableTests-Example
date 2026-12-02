@@ -14,7 +14,7 @@ struct ListingServiceTests {
 
     // MARK: - Listings
 
-    @Test("Given listings are retrieved, when the retrieval is made, then the repository is asked for listings")
+    @Test("When listings are retrieved, then the repository is asked for listings")
     func listingsRetrievalRequest() async throws {
         let repository = StubLibraryRepository()
         repository.retrieveListingsResponse = .success([])

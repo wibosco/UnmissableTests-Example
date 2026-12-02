@@ -21,7 +21,7 @@ struct CatalogueViewModelTests {
         #expect(sut.state == .loading)
     }
 
-    @Test("Given listings are loaded, when the load is made, then the listing service is asked for listings")
+    @Test("When listings are loaded, then the listing service is asked for listings")
     func loadListingsRequest() async throws {
         let listingService = StubListingService()
         listingService.listingsResponse = .success([])
@@ -36,7 +36,7 @@ struct CatalogueViewModelTests {
         #expect(listingService.events == [.listings])
     }
 
-    @Test("Given listings are loaded, when the load is made, then the loan service is asked for loans")
+    @Test("When listings are loaded, then the loan service is asked for loans")
     func loadLoansRequest() async throws {
         let listingService = StubListingService()
         listingService.listingsResponse = .success([])
@@ -196,7 +196,7 @@ struct CatalogueViewModelTests {
 
     // MARK: - BorrowBook
 
-    @Test("Given a row is borrowed, when the borrow is made, then the loan service is asked to borrow that row's book and the loans are refreshed")
+    @Test("When a row is borrowed, then the loan service is asked to borrow that row's book and the loans are refreshed")
     func borrowBookRequest() async throws {
         let listingService = StubListingService()
         listingService.listingsResponse = .success([.testData(book: .testData(id: "book-01"))])
@@ -326,7 +326,7 @@ struct CatalogueViewModelTests {
 
     // MARK: - ReturnBook
 
-    @Test("Given a row is returned, when the return is made, then the loan service is asked to return that row's book and the loans are refreshed")
+    @Test("When a row is returned, then the loan service is asked to return that row's book and the loans are refreshed")
     func returnBookRequest() async throws {
         let listingService = StubListingService()
         listingService.listingsResponse = .success([.testData(book: .testData(id: "book-01"))])

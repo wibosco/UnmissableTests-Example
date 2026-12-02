@@ -21,7 +21,7 @@ struct LoansViewModelTests {
         #expect(sut.state == .loading)
     }
 
-    @Test("Given loans are loaded, when the load is made, then the loan service is asked for loans and whether each one is overdue")
+    @Test("When loans are loaded, then the loan service is asked for loans and whether each one is overdue")
     func loadRequest() async throws {
         let loanService = StubLoanService()
         loanService.loansResponse = .success([.testData(book: .testData(id: "book-01"))])
@@ -121,7 +121,7 @@ struct LoansViewModelTests {
 
     // MARK: - ReturnBook
 
-    @Test("Given a row is returned, when the return is made, then the loan service is asked to return that row's book and the loans are refreshed")
+    @Test("When a row is returned, then the loan service is asked to return that row's book and the loans are refreshed")
     func returnBookRequest() async throws {
         let loanService = StubLoanService()
         loanService.loansResponse = .success([.testData(book: .testData(id: "book-01"))])

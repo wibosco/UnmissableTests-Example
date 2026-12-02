@@ -14,7 +14,7 @@ struct NetworkServiceTests {
 
     // MARK: - Send
 
-    @Test("Given a request is sent, when it's made, then the session is asked to load that request")
+    @Test("When a request is sent, then the session is asked to load that request")
     func sendRequest() async throws {
         let session = StubHTTPSession()
         session.dataResponse = .success((Data(#"{"message": "success"}"#.utf8),

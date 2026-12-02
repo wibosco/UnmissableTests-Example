@@ -14,7 +14,7 @@ struct LoanServiceTests {
 
     // MARK: - Loans
 
-    @Test("Given loans are retrieved, when the retrieval is made, then the repository is asked for loans")
+    @Test("When loans are retrieved, then the repository is asked for loans")
     func loansRetrievalRequest() async throws {
         let repository = StubLibraryRepository()
         repository.retrieveLoansResponse = .success([])
@@ -91,7 +91,7 @@ struct LoanServiceTests {
 
     // MARK: - BorrowBook
 
-    @Test("Given a book is borrowed, when the borrow is made, then the repository is asked to create a loan for that book")
+    @Test("When a book is borrowed, then the repository is asked to create a loan for that book")
     func borrowBookRequest() async throws {
         let repository = StubLibraryRepository()
         repository.createLoanResponse = .success(.testData())
@@ -208,7 +208,7 @@ struct LoanServiceTests {
 
     // MARK: - ReturnBook
 
-    @Test("Given a book is returned, when the return is made, then the repository is asked to delete that book's loan")
+    @Test("When a book is returned, then the repository is asked to delete that book's loan")
     func returnBookRequest() async throws {
         let repository = StubLibraryRepository()
         repository.deleteLoanResponse = .success(.testData())

@@ -14,7 +14,7 @@ struct LibraryRepositoryTests {
 
     // MARK: - RetrieveListings
 
-    @Test("Given listings are retrieved, when the request is made, then a GET request is sent to the books endpoint")
+    @Test("When listings are retrieved, then a GET request is sent to the books endpoint")
     func listingsRetrievalRequest() async throws {
         let networkService = StubNetworkService()
         networkService.sendResponse = .success(BookListDTO.testData())
@@ -103,7 +103,7 @@ struct LibraryRepositoryTests {
 
     // MARK: - RetrieveLoans
 
-    @Test("Given loans are retrieved, when the request is made, then a GET request is sent to the loans endpoint")
+    @Test("When loans are retrieved, then a GET request is sent to the loans endpoint")
     func loansRetrievalRequest() async throws {
         let networkService = StubNetworkService()
         networkService.sendResponse = .success(LoanListDTO.testData())
@@ -175,7 +175,7 @@ struct LibraryRepositoryTests {
 
     // MARK: - CreateLoan
 
-    @Test("Given a loan is created, when the request is made, then a PUT request is sent to that book's loan endpoint")
+    @Test("When a loan is created, then a PUT request is sent to that book's loan endpoint")
     func createLoanRequest() async throws {
         let networkService = StubNetworkService()
         networkService.sendResponse = .success(LoanDTO.testData())
@@ -254,7 +254,7 @@ struct LibraryRepositoryTests {
 
     // MARK: - DeleteLoan
 
-    @Test("Given a loan is deleted, when the request is made, then a DELETE request is sent to that book's loan endpoint")
+    @Test("When a loan is deleted, then a DELETE request is sent to that book's loan endpoint")
     func deleteLoanRequest() async throws {
         let networkService = StubNetworkService()
         networkService.sendResponse = .success(BookDTO.testData())
