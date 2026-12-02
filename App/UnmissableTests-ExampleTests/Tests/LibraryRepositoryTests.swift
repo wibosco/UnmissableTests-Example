@@ -278,7 +278,7 @@ struct LibraryRepositoryTests {
                                        author: .testData(firstName: "Bram",
                                                          lastName: "Stoker"),
                                        coverImageName: "dracula",
-                                       availability: .onLoan)
+                                       availability: .available)
         networkService.sendResponse = .success(bookDTO)
 
         let sut = createSUT(networkService: networkService)
@@ -290,7 +290,7 @@ struct LibraryRepositoryTests {
                                                                author: .testData(firstName: "Bram",
                                                                                  lastName: "Stoker"),
                                                                coverImageName: "dracula"),
-                                               availability: .onLoan)
+                                               availability: .available)
 
         #expect(listing == expectedListing)
     }
