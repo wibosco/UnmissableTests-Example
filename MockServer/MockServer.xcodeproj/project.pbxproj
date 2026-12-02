@@ -6,34 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		43FF557C3084F9E200130277 /* MockServer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43FF55723084F9E200130277 /* MockServer.framework */; };
-/* End PBXBuildFile section */
-
-/* Begin PBXContainerItemProxy section */
-		43FF557D3084F9E200130277 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 43FF55693084F9E200130277 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 43FF55713084F9E200130277;
-			remoteInfo = MockServer;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
 		43FF55723084F9E200130277 /* MockServer.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MockServer.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		43FF557B3084F9E200130277 /* MockServerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MockServerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		43FF55743084F9E200130277 /* MockServer */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MockServer;
-			sourceTree = "<group>";
-		};
-		43FF557F3084F9E200130277 /* MockServerTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MockServerTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -46,14 +26,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		43FF55783084F9E200130277 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				43FF557C3084F9E200130277 /* MockServer.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -61,7 +33,6 @@
 			isa = PBXGroup;
 			children = (
 				43FF55743084F9E200130277 /* MockServer */,
-				43FF557F3084F9E200130277 /* MockServerTests */,
 				43FF55733084F9E200130277 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -70,7 +41,6 @@
 			isa = PBXGroup;
 			children = (
 				43FF55723084F9E200130277 /* MockServer.framework */,
-				43FF557B3084F9E200130277 /* MockServerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -111,29 +81,6 @@
 			productReference = 43FF55723084F9E200130277 /* MockServer.framework */;
 			productType = "com.apple.product-type.framework";
 		};
-		43FF557A3084F9E200130277 /* MockServerTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 43FF55873084F9E200130277 /* Build configuration list for PBXNativeTarget "MockServerTests" */;
-			buildPhases = (
-				43FF55773084F9E200130277 /* Sources */,
-				43FF55783084F9E200130277 /* Frameworks */,
-				43FF55793084F9E200130277 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				43FF557E3084F9E200130277 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				43FF557F3084F9E200130277 /* MockServerTests */,
-			);
-			name = MockServerTests;
-			packageProductDependencies = (
-			);
-			productName = MockServerTests;
-			productReference = 43FF557B3084F9E200130277 /* MockServerTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -145,9 +92,6 @@
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					43FF55713084F9E200130277 = {
-						CreatedOnToolsVersion = 26.6;
-					};
-					43FF557A3084F9E200130277 = {
 						CreatedOnToolsVersion = 26.6;
 					};
 				};
@@ -167,20 +111,12 @@
 			projectRoot = "";
 			targets = (
 				43FF55713084F9E200130277 /* MockServer */,
-				43FF557A3084F9E200130277 /* MockServerTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		43FF55703084F9E200130277 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		43FF55793084F9E200130277 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -197,22 +133,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		43FF55773084F9E200130277 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		43FF557E3084F9E200130277 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 43FF55713084F9E200130277 /* MockServer */;
-			targetProxy = 43FF557D3084F9E200130277 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		43FF55823084F9E200130277 /* Debug */ = {
@@ -423,54 +344,6 @@
 			};
 			name = Release;
 		};
-		43FF55883084F9E200130277 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MACOSX_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.williamboles.MockServerTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				XROS_DEPLOYMENT_TARGET = 26.5;
-			};
-			name = Debug;
-		};
-		43FF55893084F9E200130277 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MACOSX_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.williamboles.MockServerTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				XROS_DEPLOYMENT_TARGET = 26.5;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -488,15 +361,6 @@
 			buildConfigurations = (
 				43FF55853084F9E200130277 /* Debug */,
 				43FF55863084F9E200130277 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		43FF55873084F9E200130277 /* Build configuration list for PBXNativeTarget "MockServerTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				43FF55883084F9E200130277 /* Debug */,
-				43FF55893084F9E200130277 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
